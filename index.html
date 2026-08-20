@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiruvenkatam Thanikasalam — Senior DevOps / Platform Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --surface2: #1a1a26;
+      --border: #2a2a3a;
+      --accent: #6c63ff;
+      --accent2: #00d4aa;
+      --text: #e8e8f0;
+      --muted: #888899;
+      --radius: 16px;
+      --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(108,99,255,.4); }
+      50%      { box-shadow: 0 0 0 12px rgba(108,99,255,0); }
+    }
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .animate-fadeUp  { animation: fadeUp  .7s var(--transition) both; }
+    .animate-fadeIn  { animation: fadeIn  .6s var(--transition) both; }
+    .animate-float   { animation: float   4s ease-in-out infinite; }
+    /* ── Navigation ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(10,10,15,.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      animation: fadeIn .5s ease both;
+    }
+    .nav-logo { font-weight: 700; font-size: 1.1rem; letter-spacing: .02em; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: .875rem; color: var(--muted); transition: color var(--transition); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-badge {
+      background: var(--accent2); color: #000; font-size: .7rem;
+      font-weight: 600; padding: .25rem .75rem; border-radius: 99px; letter-spacing: .05em;
+      animation: pulse 2s infinite;
+    }
+    /* ── Sections ── */
+    section { padding: 6rem 0; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+    .section-tag {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--accent); background: rgba(108,99,255,.12);
+      padding: .35rem .9rem; border-radius: 99px; margin-bottom: 1rem;
+      border: 1px solid rgba(108,99,255,.25);
+    }
+    .section-title { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; margin-bottom: .75rem; }
+    .section-sub { color: var(--muted); font-size: 1rem; max-width: 560px; line-height: 1.7; }
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding-top: 5rem;
+      background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(108,99,255,.18) 0%, transparent 70%);
+    }
+    .hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .hero-content { animation: fadeUp .8s .1s both; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(0,212,170,.1); border: 1px solid rgba(0,212,170,.3);
+      color: var(--accent2); font-size: .78rem; font-weight: 600;
+      padding: .4rem 1rem; border-radius: 99px; margin-bottom: 1.5rem;
+    }
+    .hero-badge::before { content: '●'; font-size: .5rem; animation: pulse 1.5s infinite; }
+    .hero-title { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 700; line-height: 1.15; margin-bottom: 1.25rem; }
+    .hero-title .gradient {
+      background: linear-gradient(135deg, var(--accent), var(--accent2), #ff6b9d, var(--accent));
+      background-size: 300% 300%;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 4s ease infinite;
+    }
+    .hero-desc { color: var(--muted); font-size: 1.05rem; line-height: 1.8; margin-bottom: 2rem; max-width: 480px; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: #fff; padding: .75rem 1.75rem;
+      border-radius: 10px; font-weight: 600; font-size: .9rem;
+      transition: transform var(--transition), box-shadow var(--transition);
+      border: none; cursor: pointer;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(108,99,255,.4); }
+    .btn-outline {
+      background: transparent; color: var(--text); padding: .75rem 1.75rem;
+      border-radius: 10px; font-weight: 600; font-size: .9rem;
+      border: 1.5px solid var(--border);
+      transition: border-color var(--transition), background var(--transition);
+      cursor: pointer;
+    }
+    .btn-outline:hover { border-color: var(--accent); background: rgba(108,99,255,.08); }
+    /* ── Hero Visual Card ── */
+    .hero-visual { animation: fadeUp .8s .3s both; display: flex; justify-content: center; }
+    .profile-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 2rem; width: 320px;
+      animation: float 5s ease-in-out infinite;
+      box-shadow: 0 24px 64px rgba(0,0,0,.4);
+    }
+    .profile-avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+      box-shadow: 0 0 0 4px rgba(108,99,255,.2);
+    }
+    .profile-avatar img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .profile-name { font-weight: 700; font-size: 1.1rem; }
+    .profile-role { color: var(--muted); font-size: .85rem; margin-bottom: 1.25rem; }
+    .profile-stats { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .stat-box {
+      background: var(--surface2); border-radius: 10px; padding: .75rem;
+      border: 1px solid var(--border); text-align: center;
+    }
+    .stat-num { font-weight: 700; font-size: 1.1rem; color: var(--accent); }
+    .stat-label { font-size: .72rem; color: var(--muted); margin-top: .15rem; }
+    /* ── Highlights bar ── */
+    .highlights-bar {
+      display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 3rem;
+      padding-top: 2.5rem; border-top: 1px solid var(--border);
+    }
+    .highlight-item { display: flex; align-items: center; gap: .6rem; }
+    .highlight-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(108,99,255,.12); border: 1px solid rgba(108,99,255,.2);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .highlight-text { font-size: .82rem; }
+    .highlight-text strong { display: block; font-weight: 600; font-size: .88rem; }
+    .highlight-text span { color: var(--muted); }
+    /* ── Grid cards ── */
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.75rem;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 12px 40px rgba(108,99,255,.15); }
+    .card-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1rem;
+      background: rgba(108,99,255,.12); border: 1px solid rgba(108,99,255,.2);
+    }
+    .card-title { font-weight: 600; font-size: 1rem; margin-bottom: .4rem; }
+    .card-desc { color: var(--muted); font-size: .875rem; line-height: 1.6; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+    .tag {
+      background: rgba(108,99,255,.1); color: var(--accent);
+      font-size: .72rem; font-weight: 600; padding: .25rem .65rem;
+      border-radius: 99px; border: 1px solid rgba(108,99,255,.2);
+    }
+    /* ── Timeline / Experience ── */
+    .timeline { margin-top: 2.5rem; }
+    .timeline-item {
+      display: grid; grid-template-columns: 120px 1fr;
+      gap: 1.5rem; padding: 1.75rem 0; border-bottom: 1px solid var(--border);
+      transition: background var(--transition);
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-period { font-size: .8rem; color: var(--muted); padding-top: .25rem; }
+    .timeline-badge {
+      display: inline-block; font-size: .65rem; font-weight: 700;
+      padding: .2rem .55rem; border-radius: 99px; margin-top: .4rem; letter-spacing: .05em;
+    }
+    .badge-current { background: rgba(0,212,170,.15); color: var(--accent2); border: 1px solid rgba(0,212,170,.3); }
+    .badge-past    { background: rgba(136,136,153,.1);  color: var(--muted);   border: 1px solid var(--border); }
+    .timeline-content .company { color: var(--muted); font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; margin-bottom: .25rem; }
+    .timeline-content .role { font-weight: 700; font-size: 1.05rem; margin-bottom: .5rem; }
+    .timeline-content .desc { color: var(--muted); font-size: .875rem; line-height: 1.65; }
+    .timeline-content .desc-list {
+      list-style: none; padding: 0; margin: 0;
+    }
+    .timeline-content .desc-list li {
+      position: relative; padding-left: 1.4rem; margin-bottom: .6rem;
+      color: var(--muted); font-size: .875rem; line-height: 1.65;
+    }
+    .timeline-content .desc-list li::before {
+      content: '▹'; position: absolute; left: 0; color: var(--accent); font-weight: 700;
+    }
+    .timeline-content .desc-list li strong {
+      color: var(--text); font-weight: 600;
+    }
+    /* ── Tools grid ── */
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+    .tool-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem .75rem; text-align: center;
+      transition: transform var(--transition), border-color var(--transition);
+      cursor: default;
+    }
+    .tool-item:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .tool-item .tool-icon { font-size: 1.5rem; margin-bottom: .4rem; }
+    .tool-item .tool-name { font-size: .78rem; font-weight: 600; }
+    .tool-item .tool-cat  { font-size: .68rem; color: var(--muted); margin-top: .1rem; }
+    /* ── Skills ── */
+    .skill-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+    .skill-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem;
+    }
+    .skill-header { display: flex; align-items: center; gap: .75rem; margin-bottom: .75rem; }
+    .skill-icon { font-size: 1.25rem; }
+    .skill-title { font-weight: 600; font-size: .95rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+    /* ── Education ── */
+    .edu-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+    .edu-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem;
+      transition: border-color var(--transition);
+    }
+    .edu-card:hover { border-color: var(--accent); }
+    .edu-degree { font-weight: 600; font-size: .95rem; margin-bottom: .3rem; }
+    .edu-school { color: var(--accent2); font-size: .85rem; margin-bottom: .25rem; }
+    .edu-meta { color: var(--muted); font-size: .8rem; display: flex; gap: .75rem; }
+    /* ── Certs ── */
+    .cert-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+    .cert-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem;
+      display: flex; align-items: flex-start; gap: 1rem;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .cert-card:hover { border-color: var(--accent2); transform: translateY(-3px); }
+    .cert-icon { font-size: 1.8rem; flex-shrink: 0; }
+    .cert-year { font-size: .72rem; color: var(--accent2); font-weight: 600; margin-bottom: .2rem; }
+    .cert-name { font-weight: 600; font-size: .9rem; margin-bottom: .2rem; }
+    .cert-issuer { color: var(--muted); font-size: .8rem; }
+    /* ── Languages ── */
+    .lang-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+    .lang-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+    .lang-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: .75rem; }
+    .lang-name { font-weight: 600; }
+    .lang-pct  { color: var(--accent); font-weight: 700; font-size: .9rem; }
+    .lang-bar  { height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+    .lang-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 3px; transition: width 1s ease; }
+    .lang-level { color: var(--muted); font-size: .75rem; margin-top: .4rem; }
+    /* ── Contact ── */
+    #contact { background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(108,99,255,.12) 0%, transparent 70%); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 2.5rem; }
+    .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-item { display: flex; align-items: center; gap: 1rem; }
+    .contact-item-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(108,99,255,.12); border: 1px solid rgba(108,99,255,.2);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+    }
+    .contact-item-text .label { font-size: .75rem; color: var(--muted); }
+    .contact-item-text .value { font-weight: 500; font-size: .95rem; }
+    .social-row { display: flex; gap: .75rem; margin-top: 1.25rem; }
+    .social-btn {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .social-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+    /* ── Contact Form ── */
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: .4rem; }
+    .form-group label { font-size: .82rem; color: var(--muted); font-weight: 500; }
+    .form-group input, .form-group textarea {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 10px; padding: .75rem 1rem;
+      color: var(--text); font-family: inherit; font-size: .9rem;
+      transition: border-color var(--transition);
+      outline: none;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border); padding: 2rem 0;
+      text-align: center; color: var(--muted); font-size: .85rem;
+    }
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; gap: .5rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav role="navigation" aria-label="Main navigation">
+    <div class="nav-logo"><span>T</span>hiruvenkatam</div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#tools">Toolkit</a></li>
+      <li><a href="#certs">Achievements</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <span class="nav-badge" aria-label="Open to work">OPEN TO WORK</span>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero" aria-labelledby="hero-heading">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-badge" aria-label="Status: Open to work">Open to Work</div>
+          <h1 class="hero-title" id="hero-heading">
+            Hello, I Am <span class="gradient">Thiru</span><br/>
+            I Build Reliable Infrastructure
+          </h1>
+          <p class="hero-desc">
+            Senior DevOps / Platform Engineer with 8+ years of experience delivering enterprise infrastructure on AWS.
+            Delivered £300K annualized cost savings, lifted release cadence from quarterly to 18 releases/year,
+            and cut a 60-minute manual process to under 5 minutes via custom automation tooling.
+          </p>
+          <div class="hero-actions">
+            <a href="#skills" class="btn-primary">Explore My Skills</a>
+            <a href="THIRUVENKATAM_THANIKASALAM_Platform_Engineer.pdf" class="btn-outline" download aria-label="Download CV PDF">Download CV</a>
+          </div>
+          <div class="highlights-bar" role="list">
+            <div class="highlight-item" role="listitem">
+              <div class="highlight-icon" aria-hidden="true">☁️</div>
+              <div class="highlight-text">
+                <strong>Cloud &amp; Infrastructure</strong>
+                <span>AWS, Kubernetes, Terraform</span>
+              </div>
+            </div>
+            <div class="highlight-item" role="listitem">
+              <div class="highlight-icon" aria-hidden="true">⚙️</div>
+              <div class="highlight-text">
+                <strong>CI/CD &amp; Automation</strong>
+                <span>GitLab, Jenkins, MCP Servers</span>
+              </div>
+            </div>
+            <div class="highlight-item" role="listitem">
+              <div class="highlight-icon" aria-hidden="true">🔒</div>
+              <div class="highlight-text">
+                <strong>Security &amp; Reliability</strong>
+                <span>Imperva WAF, SSO, Zero-Outage</span>
+              </div>
+            </div>
+            <div class="highlight-item" role="listitem">
+              <div class="highlight-icon" aria-hidden="true">🏆</div>
+              <div class="highlight-text">
+                <strong>Leadership &amp; Delivery</strong>
+                <span>Delivery Lead, Mentoring, Roadmap</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="profile-card">
+            <div class="profile-avatar"><img src="1000209562.jpg" alt="Thiruvenkatam Thanikasalam" /></div>
+            <div class="profile-name">Thiruvenkatam T.</div>
+            <div class="profile-role">Senior DevOps / Platform Engineer</div>
+            <div class="profile-stats">
+              <div class="stat-box">
+                <div class="stat-num">8+</div>
+                <div class="stat-label">Years Exp.</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">50+</div>
+                <div class="stat-label">Projects</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">AWS</div>
+                <div class="stat-label">Primary Cloud</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">K8s</div>
+                <div class="stat-label">Orchestration</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work Experience -->
+  <section id="experience" aria-labelledby="exp-heading">
+    <div class="container">
+      <div class="section-tag" aria-hidden="true">🏢 Career Journey</div>
+      <h2 class="section-title" id="exp-heading">Work Experience</h2>
+      <p class="section-sub">Companies and teams where I delivered real infrastructure outcomes and measurable impact.</p>
+      <div class="timeline" role="list">
+
+        <div class="timeline-item" role="listitem">
+          <div class="timeline-period">
+            Oct 2025 — Present
+            <span class="timeline-badge badge-current">Current</span>
+          </div>
+          <div class="timeline-content">
+            <div class="company">BT &nbsp;·&nbsp; Leeds, England, United Kingdom &nbsp;·&nbsp; On-site</div>
+            <div class="role">Senior DevOps / Platform Engineer</div>
+            <ul class="desc-list">
+              <li><strong>Led AWS Cloud Migration:</strong> Successfully decommissioned residual on-premise servers carrying live traffic, migrating all remaining workloads to AWS to deliver a <strong>£300K annualized cost saving</strong> (realised May 2025).</li>
+              <li><strong>Optimised Kubernetes Infrastructure:</strong> Redesigned resource allocation and autoscaling policies across Production, Dev, and Integration clusters using performance-test data; slashed lower-environment costs by <strong>50%</strong> and eliminated OOM pod kills.</li>
+              <li><strong>Architected High-Availability Routing:</strong> Eliminated manual Cloud WAF configuration outages by migrating traffic-routing rules to NGINX-as-code; engineered a blue-green deployment model with cookie-based canary routing to achieve <strong>zero config-related downtime</strong>.</li>
+              <li><strong>Automated AI/DevOps Workflows:</strong> Built custom MCP (Model Context Protocol) servers integrating Jira and Confluence to automate ticketing, documentation, rotas, and release notes — cutting manual processing time by <strong>92%</strong> (from 60 to under 5 minutes).</li>
+              <li><strong>Resolved Critical Security Misconfigurations:</strong> Diagnosed and remediated a major Imperva Cloud WAF issue blocking legitimate traffic; restored malicious-traffic filtering and reduced AWS outbound traffic by <strong>25%</strong>.</li>
+              <li><strong>Drove Agile &amp; Engineering Leadership:</strong> Led a high-performing team of 10 engineers within the Agile delivery squad, owning the financial year infrastructure roadmap while mentoring engineers across key BT and EE accounts.</li>
+            </ul>
+            <div class="card-tags">
+              <span class="tag">AWS</span><span class="tag">Kubernetes</span><span class="tag">Terraform</span><span class="tag">GitLab CI/CD</span><span class="tag">Imperva WAF</span><span class="tag">NGINX</span><span class="tag">MCP Servers</span><span class="tag">ServiceNow</span><span class="tag">Jira</span><span class="tag">Confluence</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item" role="listitem">
+          <div class="timeline-period">
+            Oct 2022 — Sep 2025
+            <span class="timeline-badge badge-past">Past</span>
+          </div>
+          <div class="timeline-content">
+            <div class="company">BT &nbsp;·&nbsp; Leeds, England, United Kingdom &nbsp;·&nbsp; On-site</div>
+            <div class="role">Infrastructure Consultant</div>
+            <ul class="desc-list">
+              <li><strong>Redesigned CI/CD &amp; Release Automation:</strong> Integrated ServiceNow into the pipeline, migrated from Rundeck to GitLab, and shifted legacy config management to AWS-native Parameter Store and Secrets Manager; lifted release cadence from a maximum of <strong>2 per quarter to 18 production releases a year</strong>.</li>
+              <li><strong>Automated Enterprise IAM Lifecycle:</strong> Rolled out organisation-wide SSO with a fully automated access lifecycle; manager-approved requests auto-provision access with zero IT intervention and leavers are auto-revoked — <strong>entirely eliminating manual provisioning</strong>.</li>
+              <li><strong>Migrated CDN &amp; WAF Infrastructure:</strong> Successfully migrated the complete CDN/WAF layer from Edgio to Imperva Cloud WAF, significantly strengthening the security posture across all critical, customer-facing infrastructure.</li>
+              <li><strong>Architected Disaster Recovery &amp; Uptime:</strong> Designed and executed rigorous disaster recovery runbook tests ahead of high-traffic flagship iPhone launches; built custom Maintenance Page solutions to ensure seamless customer journeys during planned downtime.</li>
+            </ul>
+            <div class="card-tags">
+              <span class="tag">AWS</span><span class="tag">GitLab CI/CD</span><span class="tag">ServiceNow</span><span class="tag">Imperva Cloud WAF</span><span class="tag">SSO</span><span class="tag">Secrets Manager</span><span class="tag">Parameter Store</span><span class="tag">Disaster Recovery</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item" role="listitem">
+          <div class="timeline-period">
+            Jan 2021 — Sep 2022
+            <span class="timeline-badge badge-past">Past</span>
+          </div>
+          <div class="timeline-content">
+            <div class="company">BT &nbsp;·&nbsp; Bengaluru, Karnataka, India</div>
+            <div class="role">Software Engineer</div>
+            <ul class="desc-list">
+              <li><strong>Maintained 100% EE Platform Availability:</strong> Guaranteed zero downtime for EE's digital platform through robust infrastructure tuning, configuration management, and continuous production monitoring within an Agile squad; strictly adhered to formal Change and Release Management across OAT, Staging, and Production.</li>
+              <li><strong>Managed Enterprise WAF Security Stacks:</strong> Owned the end-to-end management, deployment, and tuning of Imperva SecureSphere WAF stacks, ensuring continuous threat protection for all business-critical production workloads.</li>
+              <li><strong>Led Incident RCA &amp; Preventative Strategy:</strong> Spearheaded deep-dive Root Cause Analysis investigations following service interruptions; defined and implemented preventive measures presented directly to senior management to eliminate incident recurrence.</li>
+              <li><strong>Executed OAT &amp; Infrastructure Cost-Savings:</strong> Performed rigorous Operational Acceptance Testing while identifying and eliminating underused resources — delivering up to a <strong>30% reduction</strong> in infrastructure spend.</li>
+            </ul>
+            <div class="card-tags">
+              <span class="tag">Cloud Operations</span><span class="tag">Load Balancing</span><span class="tag">Imperva SecureSphere</span><span class="tag">Dynatrace</span><span class="tag">ELK Stack</span><span class="tag">Change Management</span><span class="tag">RCA</span><span class="tag">OAT</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item" role="listitem">
+          <div class="timeline-period">
+            Aug 2018 — Dec 2020
+            <span class="timeline-badge badge-past">Past</span>
+          </div>
+          <div class="timeline-content">
+            <div class="company">BT &nbsp;·&nbsp; Bengaluru, Karnataka, India</div>
+            <div class="role">Associate Software Engineering</div>
+            <ul class="desc-list">
+              <li><strong>Delivered EE L2 Engineering Support:</strong> Swiftly resolved critical application and infrastructure incidents for the high-traffic EE website within a structured, formal Change and Release Management framework.</li>
+              <li><strong>Automated L2 Operational Workflows:</strong> Engineered automation for recurring manual daily tasks, slashing a 1-hour process down to just 15 minutes (<strong>75% time reduction</strong>); freed up team capacity for high-value troubleshooting and directly accelerated progression into a Software Engineer role.</li>
+            </ul>
+            <div class="card-tags">
+              <span class="tag">Cloud Operations</span><span class="tag">Load Balancing</span><span class="tag">Linux</span><span class="tag">Automation</span><span class="tag">Incident Management</span><span class="tag">Change Management</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" aria-labelledby="skills-heading">
+    <div class="container">
+      <div class="section-tag" aria-hidden="true">🎯 Capabilities</div>
+      <h2 class="section-title" id="skills-heading">Skills &amp; Capabilities</h2>
+      <p class="section-sub">Core technical capabilities that drive infrastructure reliability, automation, and delivery excellence.</p>
+      <div class="skill-list" role="list">
+
+        <div class="skill-item" role="listitem">
+          <div class="skill-header">
+            <span class="skill-icon" aria-hidden="true">☁️</span>
+            <span class="skill-title">Cloud Platforms (AWS)</span>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">EC2</span><span class="tag">S3</span><span class="tag">ELB</span><span class="tag">IAM</span><span class="tag">VPC</span><span class="tag">Route 53</span><span class="tag">CloudFront</span><span class="tag">CloudWatch</span><span class="tag">CloudTrail</span>
+          </div>
+        </div>
+
+        <div class="skill-item" role="listitem">
+          <div class="skill-header">
+            <span class="skill-icon" aria-hidden="true">🏗️</span>
+            <span class="skill-title">Infrastructure as Code</span>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">Terraform</span><span class="tag">Packer</span>
+          </div>
+        </div>
+
+        <div class="skill-item" role="listitem">
+          <div class="skill-header">
+            <span class="skill-icon" aria-hidden="true">🔁</span>
+            <span class="skill-title">CI/CD Pipelines</span>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">Jenkins</span><span class="tag">GitLab CI/CD</span><span class="tag">Rundeck</span>
+          </div>
+        </div>
+
+        <div class="skill-item" role="listitem">
+          <div class="skill-header">
+            <span class="skill-icon" aria-hidden="true">🐳</span>
+            <span class="skill-title">Containerization &amp; Orchestration</span>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">Docker</span><span class="tag">Kubernetes</span>
+          </div>
+        </div>
+
+        <div class="skill-item" role="listitem">
+          <div class="skill-header">
+            <span class="skill-icon" aria-hidden="true">📂</span>
+            <span class="skill-title">Source Control</span>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">Git</span><span class="tag">GitLab</span><span class="tag">Bitbucket</span>
+          </div>
+        </div>
+
+        <div class="skill-item" role="listitem">
+          <div class="skill-header">
+            <span class="skill-icon" aria-hidden="true">💻</span>
+            <span class="skill-title">Scripting &amp; Programming</span>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">Python</span><span class="tag">Bash</span>
+          </div>
+        </div>
+
+        <div class="skill-item" role="listitem">
+          <div class="skill-header">
+            <span class="skill-icon" aria-hidden="true">🌐</span>
+            <span class="skill-title">Traffic &amp; Edge</span>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">NGINX (Reverse Proxy)</span><span class="tag">CDN/WAF Architecture</span>
+          </div>
+        </div>
+
+        <div class="skill-item" role="listitem">
+          <div class="skill-header">
+            <span class="skill-icon" aria-hidden="true">🔒</span>
+            <span class="skill-title">Security</span>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">Imperva Cloud WAF</span><span class="tag">Imperva SecureSphere</span><span class="tag">SSO Integration</span>
+          </div>
+        </div>
+
+        <div class="skill-item" role="listitem">
+          <div class="skill-header">
+            <span class="skill-icon" aria-hidden="true">📊</span>
+            <span class="skill-title">Monitoring &amp; Observability</span>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">Dynatrace</span><span class="tag">ELK Stack</span><span class="tag">CloudWatch</span>
+          </div>
+        </div>
+
+        <div class="skill-item" role="listitem">
+          <div class="skill-header">
+            <span class="skill-icon" aria-hidden="true">🤖</span>
+            <span class="skill-title">Automation &amp; Tooling</span>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">MCP Servers</span><span class="tag">ServiceNow</span><span class="tag">Jira</span><span class="tag">Confluence</span>
+          </div>
+        </div>
+
+        <div class="skill-item" role="listitem">
+          <div class="skill-header">
+            <span class="skill-icon" aria-hidden="true">🧑‍🤝‍🧑</span>
+            <span class="skill-title">Agile &amp; Delivery</span>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">Delivery Manager</span><span class="tag">Roadmap Planning</span><span class="tag">Mentoring</span><span class="tag">Stakeholder Management</span>
+          </div>
+        </div>
+
+        <div class="skill-item" role="listitem">
+          <div class="skill-header">
+            <span class="skill-icon" aria-hidden="true">🛠️</span>
+            <span class="skill-title">Practices</span>
+          </div>
+          <div class="skill-tags">
+            <span class="tag">Linux Administration</span><span class="tag">Change &amp; Release Mgmt</span><span class="tag">Disaster Recovery</span><span class="tag">RCA</span><span class="tag">OAT</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Toolkit -->
+  <section id="tools" aria-labelledby="tools-heading">
+    <div class="container">
+      <div class="section-tag" aria-hidden="true">🧰 Toolkit</div>
+      <h2 class="section-title" id="tools-heading">Engineering Toolkit</h2>
+      <p class="section-sub">My go-to tools for infrastructure, automation, monitoring, and everything in between.</p>
+      <div class="tools-grid" role="list">
+        <div class="tool-item" role="listitem"><div class="tool-icon">☁️</div><div class="tool-name">AWS</div><div class="tool-cat">Cloud Platform</div></div>
+        <div class="tool-item" role="listitem"><div class="tool-icon">⚓</div><div class="tool-name">Kubernetes</div><div class="tool-cat">Orchestration</div></div>
+        <div class="tool-item" role="listitem"><div class="tool-icon">🏗️</div><div class="tool-name">Terraform</div><div class="tool-cat">IaC</div></div>
+        <div class="tool-item" role="listitem"><div class="tool-icon">📦</div><div class="tool-name">Packer</div><div class="tool-cat">Image Builder</div></div>
+        <div class="tool-item" role="listitem"><div class="tool-icon">🦊</div><div class="tool-name">GitLab CI/CD</div><div class="tool-cat">CI/CD</div></div>
+        <div class="tool-item" role="listitem"><div class="tool-icon">🔧</div><div class="tool-name">Jenkins</div><div class="tool-cat">Automation</div></div>
+        <div class="tool-item" role="listitem"><div class="tool-icon">▶️</div><div class="tool-name">Rundeck</div><div class="tool-cat">Job Scheduler</div></div>
+        <div class="tool-item" role="listitem"><div class="tool-icon">🐳</div><div class="tool-name">Docker</div><div class="tool-cat">Containers</div></div>
+        <div class="tool-item" role="listitem"><div class="tool-icon">🌐</div><div class="tool-name">NGINX</div><div class="tool-cat">Reverse Proxy</div></div>
+        <div class="tool-item" role="listitem"><div class="tool-icon">🛡️</div><div class="tool-name">Imperva WAF</div><div class="tool-cat">Security</div></div>
+        <div class="tool-item" role="listitem"><div class="tool-icon">🔒</div><div class="tool-name">SSO</div><div class="tool-cat">Access Mgmt</div></div>
+        <div class="tool-item" role="listitem"><div class="tool-icon">📊</div><div class="tool-name">Dynatrace</div><div class="tool-cat">APM</div></div>
+        <div class="tool-item" role="listitem"><div class="tool-icon">🔍</div><div class="tool-name">ELK Stack</div><div class="tool-cat">Logging</div></div>
+        <div class="tool-item" role="listitem"><div class="tool-icon">👁️</div><div class="tool-name">CloudWatch</div><div class="tool-cat">Monitoring</div></div>
+        <div class="tool-item" role="listitem"><div class="tool-icon">🐍</div><div class="tool-name">Python</div><div class="tool-cat">Scripting</div></div>
+        <div class="tool-item" role="listitem"><div class="tool-icon">🐚</div><div class="tool-name">Bash</div><div class="tool-cat">Scripting</div></div>
+        <div class="tool-item" role="listitem"><div class="tool-icon">🐙</div><div class="tool-name">Git / GitLab</div><div class="tool-cat">Version Control</div></div>
+        <div class="tool-item" role="listitem"><div class="tool-icon">🪣</div><div class="tool-name">Bitbucket</div><div class="tool-cat">Version Control</div></div>
+        <div class="tool-item" role="listitem"><div class="tool-icon">🤖</div><div class="tool-name">MCP Servers</div><div class="tool-cat">AI Automation</div></div>
+        <div class="tool-item" role="listitem"><div class="tool-icon">🎫</div><div class="tool-name">ServiceNow</div><div class="tool-cat">ITSM</div></div>
+        <div class="tool-item" role="listitem"><div class="tool-icon">📋</div><div class="tool-name">Jira</div><div class="tool-cat">Project Mgmt</div></div>
+        <div class="tool-item" role="listitem"><div class="tool-icon">📝</div><div class="tool-name">Confluence</div><div class="tool-cat">Documentation</div></div>
+        <div class="tool-item" role="listitem"><div class="tool-icon">🐧</div><div class="tool-name">Linux</div><div class="tool-cat">OS</div></div>
+        <div class="tool-item" role="listitem"><div class="tool-icon">🌍</div><div class="tool-name">CloudFront</div><div class="tool-cat">CDN</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificates -->
+  <section id="certs" aria-labelledby="certs-heading">
+    <div class="container">
+      <div class="section-tag" aria-hidden="true">🏅 Achievements</div>
+      <h2 class="section-title" id="certs-heading">Key Achievements</h2>
+      <p class="section-sub">Measurable outcomes and impact delivered across enterprise platforms.</p>
+      <div class="cert-list" role="list">
+        <div class="cert-card" role="listitem">
+          <div class="cert-icon" aria-hidden="true">⚡</div>
+          <div>
+            <div class="cert-year">2026</div>
+            <div class="cert-name">92% Time Reduction via MCP Automation</div>
+            <div class="cert-issuer">Custom MCP servers automating Jira, Confluence, rotas &amp; release notes</div>
+          </div>
+        </div>
+        <div class="cert-card" role="listitem">
+          <div class="cert-icon" aria-hidden="true">🛡️</div>
+          <div>
+            <div class="cert-year">2026</div>
+            <div class="cert-name">Zero Config-Related Downtime</div>
+            <div class="cert-issuer">NGINX-as-code with blue-green &amp; cookie-based canary routing</div>
+          </div>
+        </div>
+        <div class="cert-card" role="listitem">
+          <div class="cert-icon" aria-hidden="true">👥</div>
+          <div>
+            <div class="cert-year">2026</div>
+            <div class="cert-name">Led Team of 10 Engineers</div>
+            <div class="cert-issuer">Owned FY infrastructure roadmap &amp; mentored across BT &amp; EE accounts</div>
+          </div>
+        </div>
+        <div class="cert-card" role="listitem">
+          <div class="cert-icon" aria-hidden="true">💰</div>
+          <div>
+            <div class="cert-year">2025</div>
+            <div class="cert-name">£300K Annualized Cost Saving</div>
+            <div class="cert-issuer">Decommissioned on-premise servers &amp; migrated all workloads to AWS</div>
+          </div>
+        </div>
+        <div class="cert-card" role="listitem">
+          <div class="cert-icon" aria-hidden="true">📉</div>
+          <div>
+            <div class="cert-year">2025</div>
+            <div class="cert-name">50% Lower-Environment Cost Reduction</div>
+            <div class="cert-issuer">Kubernetes autoscaling &amp; resource redesign across Prod, Dev &amp; Integration</div>
+          </div>
+        </div>
+        <div class="cert-card" role="listitem">
+          <div class="cert-icon" aria-hidden="true">🌐</div>
+          <div>
+            <div class="cert-year">2025</div>
+            <div class="cert-name">25% AWS Outbound Traffic Reduction</div>
+            <div class="cert-issuer">Diagnosed &amp; remediated critical Imperva Cloud WAF misconfiguration</div>
+          </div>
+        </div>
+        <div class="cert-card" role="listitem">
+          <div class="cert-icon" aria-hidden="true">🚀</div>
+          <div>
+            <div class="cert-year">2024</div>
+            <div class="cert-name">18 Releases/Year (from 2/Quarter)</div>
+            <div class="cert-issuer">CI/CD redesign — ServiceNow, Rundeck→GitLab, AWS Secrets Manager</div>
+          </div>
+        </div>
+        <div class="cert-card" role="listitem">
+          <div class="cert-icon" aria-hidden="true">🔐</div>
+          <div>
+            <div class="cert-year">2024</div>
+            <div class="cert-name">Zero Manual IAM Provisioning</div>
+            <div class="cert-issuer">Org-wide SSO with fully automated access lifecycle &amp; auto-revocation</div>
+          </div>
+        </div>
+        <div class="cert-card" role="listitem">
+          <div class="cert-icon" aria-hidden="true">🔄</div>
+          <div>
+            <div class="cert-year">2023</div>
+            <div class="cert-name">CDN/WAF Migration to Imperva</div>
+            <div class="cert-issuer">Complete Edgio to Imperva Cloud WAF migration for customer-facing infra</div>
+          </div>
+        </div>
+        <div class="cert-card" role="listitem">
+          <div class="cert-icon" aria-hidden="true">🏆</div>
+          <div>
+            <div class="cert-year">2022</div>
+            <div class="cert-name">100% EE Platform Availability</div>
+            <div class="cert-issuer">Zero downtime through infrastructure tuning &amp; production monitoring</div>
+          </div>
+        </div>
+        <div class="cert-card" role="listitem">
+          <div class="cert-icon" aria-hidden="true">💸</div>
+          <div>
+            <div class="cert-year">2021</div>
+            <div class="cert-name">30% Infrastructure Cost Reduction</div>
+            <div class="cert-issuer">OAT testing &amp; elimination of underused resources</div>
+          </div>
+        </div>
+        <div class="cert-card" role="listitem">
+          <div class="cert-icon" aria-hidden="true">⏱️</div>
+          <div>
+            <div class="cert-year">2020</div>
+            <div class="cert-name">75% L2 Workflow Time Reduction</div>
+            <div class="cert-issuer">Automated daily manual tasks from 1 hour to 15 minutes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education" aria-labelledby="edu-heading">
+    <div class="container">
+      <div class="section-tag" aria-hidden="true">🎓 Education</div>
+      <h2 class="section-title" id="edu-heading">Academic Journey</h2>
+      <p class="section-sub">Formal education in engineering and technology that built the foundation for my infrastructure expertise.</p>
+      <div class="edu-list" role="list">
+        <div class="edu-card" role="listitem">
+          <div class="edu-degree">Bachelor of Engineering, Electronics and Instrumentation</div>
+          <div class="edu-school">Karpagam College of Engineering, Coimbatore, India</div>
+          <div class="edu-meta"><span>Aug 2014 – Mar 2018</span><span>B.E.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Languages -->
+  <section id="languages" aria-labelledby="lang-heading">
+    <div class="container">
+      <div class="section-tag" aria-hidden="true">🌐 Languages</div>
+      <h2 class="section-title" id="lang-heading">My Languages</h2>
+      <p class="section-sub">Languages I use for seamless international communication and cross-border collaboration.</p>
+      <div class="lang-grid" role="list">
+        <div class="lang-card" role="listitem">
+          <div class="lang-header">
+            <span class="lang-name">🇬🇧 English</span>
+            <span class="lang-pct">95%</span>
+          </div>
+          <div class="lang-bar"><div class="lang-fill" style="width:95%"></div></div>
+          <div class="lang-level">Professional / Fluent</div>
+        </div>
+        <div class="lang-card" role="listitem">
+          <div class="lang-header">
+            <span class="lang-name">🇮🇳 Tamil</span>
+            <span class="lang-pct">100%</span>
+          </div>
+          <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+          <div class="lang-level">Native</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="section-tag" aria-hidden="true">✉️ Contact</div>
+      <h2 class="section-title" id="contact-heading">Let's Collaborate</h2>
+      <p class="section-sub">One message away from starting something amazing — let's talk about your infrastructure challenges.</p>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-item-icon" aria-hidden="true">📧</div>
+            <div class="contact-item-text">
+              <div class="label">Email Address</div>
+              <div class="value"><a href="mailto:thiruvenkatam585@gmail.com">thiruvenkatam585@gmail.com</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon" aria-hidden="true">📱</div>
+            <div class="contact-item-text">
+              <div class="label">Phone</div>
+              <div class="value"><a href="tel:+447424576297">+44 7424 576297</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon" aria-hidden="true">💼</div>
+            <div class="contact-item-text">
+              <div class="label">LinkedIn</div>
+              <div class="value"><a href="https://www.linkedin.com/in/thiruvenkatam-thanikachalam-t11/" target="_blank" rel="noopener noreferrer">linkedin.com/in/thiruvenkatam-thanikachalam-t11</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon" aria-hidden="true">📍</div>
+            <div class="contact-item-text">
+              <div class="label">Location</div>
+              <div class="value">Leeds, United Kingdom</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon" aria-hidden="true">🟢</div>
+            <div class="contact-item-text">
+              <div class="label">Availability</div>
+              <div class="value" style="color: var(--accent2); font-weight: 600;">Open to Work</div>
+            </div>
+          </div>
+          <div class="social-row" aria-label="Social media links">
+            <a href="https://www.linkedin.com/in/thiruvenkatam-thanikachalam-t11/" class="social-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">💼</a>
+            <a href="mailto:thiruvenkatam585@gmail.com" class="social-btn" aria-label="Send email">📧</a>
+          </div>
+        </div>
+        <form class="contact-form" onsubmit="handleSubmit(event)" aria-label="Contact form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">Full Name</label>
+              <input type="text" id="fname" name="fullname" placeholder="Your name" autocomplete="name" required />
+            </div>
+            <div class="form-group">
+              <label for="femail">Email Address</label>
+              <input type="email" id="femail" name="email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="fphone">Phone (optional)</label>
+            <input type="tel" id="fphone" name="phone" placeholder="+44 ..." autocomplete="tel" />
+          </div>
+          <div class="form-group">
+            <label for="fmsg">Message</label>
+            <textarea id="fmsg" name="message" placeholder="Tell me about your project or opportunity…" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="align-self: flex-start;">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer role="contentinfo">
+    <div class="container">
+      <p>©2026 Thiruvenkatam Thanikasalam — Senior DevOps / Platform Engineer &nbsp;|&nbsp; Built with care</p>
+      <p style="margin-top:.4rem; font-size:.75rem; color: var(--border);">
+        <a href="mailto:thiruvenkatam585@gmail.com" style="color:var(--muted);">thiruvenkatam585@gmail.com</a>
+        &nbsp;·&nbsp;
+        <a href="https://www.linkedin.com/in/thiruvenkatam-thanikachalam-t11/" target="_blank" rel="noopener noreferrer" style="color:var(--muted);">LinkedIn</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll-triggered fade-in for sections
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('section > .container').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(28px)';
+      el.style.transition = 'opacity .6s ease, transform .6s ease';
+      observer.observe(el);
+    });
+
+    // Language bar animation
+    const langObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.lang-fill').forEach(bar => {
+            const w = bar.style.width;
+            bar.style.width = '0';
+            setTimeout(() => { bar.style.width = w; }, 100);
+          });
+          langObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    const langSection = document.getElementById('languages');
+    if (langSection) langObserver.observe(langSection);
+
+    // Contact form handler
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type=submit]');
+      btn.textContent = 'Sent ✓';
+      btn.style.background = 'var(--accent2)';
+      btn.style.color = '#000';
+      setTimeout(() => {
+        btn.textContent = 'Send Message';
+        btn.style.background = '';
+        btn.style.color = '';
+        e.target.reset();
+      }, 3000);
+    }
+
+    // Smooth nav highlight
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current ? 'var(--text)' : '';
+      });
+    });
+  </script>
+</body>
+</html>
